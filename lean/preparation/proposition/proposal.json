@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 5$ be the number of sites and $n\\ge 2$ the number of spin states at each site, with spin parameter $M=(n-1)/2$.",
+      "id": "chain-length-and-spin",
+      "lean_fragment": "∀ (N n : ℕ), 5 ≤ N → 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\xi_1<\\cdots<\\xi_N$ be the ordered solution of the site equations\n$$\n\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}}\n\\qquad(1\\le i\\le N),\n$$\nwhere indices are cyclic, so $\\xi_0=\\xi_N$ and $\\xi_{N+1}=\\xi_1$.",
+      "id": "ordered-cyclic-sites",
+      "lean_fragment": "  StrictMono ξ ∧\n    ∀ i, ξ i = 1 / (ξ i - ξ ((finRotate N).symm i)) +\n      1 / (ξ i - ξ (finRotate N i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the spin space $(\\mathbb C^n)^{\\otimes N}$ let $S_{i,i+1}$ exchange the spin states at sites $i$ and $i+1$, including the exchange of sites $N$ and $1$. The chain Hamiltonian is\n$$\nH=\\sum_{i=1}^N\\frac{I-S_{i,i+1}}{(\\xi_i-\\xi_{i+1})^2}.\n$$",
+      "id": "hamiltonian",
+      "lean_fragment": "  ∑ i : Fin N,\n    let j := finRotate N i\n    (ψ s - ψ (s ∘ Equiv.swap i j)) / (ξ i - ξ j) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether the integer eigenvalues of $H$",
+      "id": "integer-eigenvalue",
+      "lean_fragment": "∃ ψ : (Fin N → Fin n) → ℝ, ψ ≠ 0 ∧ ∀ s, encisoChainAction ξ ψ s = E * ψ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether the integer eigenvalues of $H$ are exactly $\\{0,1,2\\}$ when $n=2$ and exactly $\\{0,1,2,3\\}$ when $n\\ge 3$, for every such $N$ and $n$.",
+      "id": "integer-spectrum",
+      "lean_fragment": "      ∀ z : ℤ, encisoChainEnergy n ξ (z : ℝ) ↔\n        z = 0 ∨ z = 1 ∨ z = 2 ∨ (3 ≤ n ∧ z = 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e24c1eaef6dd533b17fa70890f47dc0a7b68c5a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the exact integer spectrum as a biconditional for every chain length N≥5 and every local dimension n≥2, with the energy 3 condition 3≤n.",
+      "credit": "A. Enciso, F. Finkel, A. González-López and M. A. Rodríguez, arXiv:0704.3046v1 (23 April 2007), §3.1, Conjecture 2, pp. 24–25. The authors construct the listed energy levels in Eq. (42) and test exhaustiveness by finite numerical diagonalization.",
+      "motivation": "The authors construct a few exact energy levels of a position-dependent spin chain by a refinement of the freezing trick and ask whether those levels exhaust its integer spectrum.",
+      "statement": "Let $N\\ge 5$ be the number of sites and $n\\ge 2$ the number of spin states at each site, with spin parameter $M=(n-1)/2$. Let $\\xi_1<\\cdots<\\xi_N$ be the ordered solution of the site equations\n$$\n\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}}\n\\qquad(1\\le i\\le N),\n$$\nwhere indices are cyclic, so $\\xi_0=\\xi_N$ and $\\xi_{N+1}=\\xi_1$.\n\nOn the spin space $(\\mathbb C^n)^{\\otimes N}$ let $S_{i,i+1}$ exchange the spin states at sites $i$ and $i+1$, including the exchange of sites $N$ and $1$. The chain Hamiltonian is\n$$\nH=\\sum_{i=1}^N\\frac{I-S_{i,i+1}}{(\\xi_i-\\xi_{i+1})^2}.\n$$\nDetermine whether the integer eigenvalues of $H$ are exactly $\\{0,1,2\\}$ when $n=2$ and exactly $\\{0,1,2,3\\}$ when $n\\ge 3$, for every such $N$ and $n$.",
+      "title": "Integer energies of the nearest-neighbor spin chain (Enciso–Finkel–González-López–Rodríguez Conjecture 2)"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个 N≥5 和 n≥2 给出整数本征值的双向刻画，并将能量 3 的出现条件写为 3≤n。",
+      "credit": "A. Enciso、F. Finkel、A. González-López 和 M. A. Rodríguez 于 2007 年 4 月 23 日发布的 arXiv:0704.3046v1，第 24–25 页 §3.1 猜想 2。式 (42) 给出所列能级，有限数值对角化为穷尽性提供证据。",
+      "motivation": "原作者改造冻结技巧，构造了位置相关的最近邻自旋链中若干精确能级，并提出这些能级是否穷尽整数谱。",
+      "statement": "设 $N\\ge 5$ 为格点数，$n\\ge 2$ 为每个格点的自旋态数，自旋参数为 $M=(n-1)/2$。设 $\\xi_1<\\cdots<\\xi_N$ 为格点方程的递增解\n$$\n\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}}\n\\qquad(1\\le i\\le N),\n$$\n其中下标按周期取值，即 $\\xi_0=\\xi_N$、$\\xi_{N+1}=\\xi_1$。\n\n在自旋空间 $(\\mathbb C^n)^{\\otimes N}$ 上，令 $S_{i,i+1}$ 交换格点 $i$ 与 $i+1$ 的自旋态，并约定末项交换格点 $N$ 与 $1$。链的哈密顿量为\n$$\nH=\\sum_{i=1}^N\\frac{I-S_{i,i+1}}{(\\xi_i-\\xi_{i+1})^2}.\n$$\n问对所有这样的 $N$ 与 $n$，$H$ 的整数本征值在 $n=2$ 时是否恰为 $\\{0,1,2\\}$，在 $n\\ge 3$ 时是否恰为 $\\{0,1,2,3\\}$？",
+      "title": "最近邻自旋链的整数能量（Enciso–Finkel–González-López–Rodríguez 猜想 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-224311-07D5-EncisoNearestNeighborIntegerEnergies",
+  "review_scope": {
+    "boundary_cases": "The N≥5 range reflects footnote 1 and the explicit two-site calculation. Neighbor differences are nonzero. The n=2 and n=3 cases give the two spin regimes.",
+    "correspondence": {
+      "conclusion": "For n=2 the exact set is {0,1,2}. For n≥3 it is {0,1,2,3}.",
+      "correspondence": "The English frozen manuscript and bilingual publication agree with the formal quantifiers, chain action and integer-energy biconditional. The formal file is byte-identical to the submitted Lean input.",
+      "definitions": "Eqs. (5)–(6) and (10) specify the cyclic exchange Hamiltonian and the ordered site solution. The actual Lean file uses the same coefficients and equivalent real amplitudes for integer energies.",
+      "hypotheses": "N≥5, n≥2, strict order, cyclic Eq. (6), with the normalization of Eq. (5).",
+      "reviewer": "site-review-oUSgVDhi672AhpVkRLRgBzT71EtITiAtygi-Tj3tH_Q",
+      "scope": "The registration takes the integer-set assertion of Conjecture 2. Its trailing level-order assertion, the rank bounds of Conjecture 1 and the eigenspace-image assertion of Conjecture 3 are distinct.",
+      "source_statement": "The first clause of Conjecture 2 after Table 4, p. 24 of arXiv:0704.3046v1, gives the only integer energies as 0, 1, 2 and, for M≥1, 3."
+    },
+    "dependencies": "Source equations (5), (6), (10), (42) and (48)–(51), Conjecture 2 and the p. 25 evidence. The registered file elaborates with Lean 4.35.0 and pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Naturals N and n, real ordered sites, finite tensor basis indexed by Fin N → Fin n, and every integer z.",
+    "nonvacuity": "Section 2 establishes existence and uniqueness of the ordered sites. The full spin space is nonzero in the stated range.",
+    "preparer": "site-publication-2e24c1eaef6dd533b17fa70890f47dc0a7b68c5a",
+    "reviewer": "site-review-oUSgVDhi672AhpVkRLRgBzT71EtITiAtygi-Tj3tH_Q",
+    "source_sha256": "542af33d7853076af584c57cb0dc8cc8d39cbcf4796ba19cb83760e359211dcd",
+    "target_digest": "2b8ed799625e01fcd87beae2c4eda86af826e47aed6b64a0639f411725ad0c5a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Enciso",
+      "F. Finkel",
+      "A. González-López",
+      "M. A. Rodríguez"
+    ],
+    "locator": "arXiv:0704.3046v1, §3.1, Conjecture 2 after Table 4, p. 24 (integer-energy set). Hamiltonian and sites in Eqs. (5)–(6), p. 3. Small-chain exceptions in footnote 1, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Enciso, Finkel, González-López, and Rodríguez construct the levels 0, 1, 2 and, for n ≥ 3, 3 in §3, Eq. (42). Their numerical diagonalizations support the proposed exhaustiveness in §3.1, p. 25. The general exclusion of additional integer energies is left open in this version.",
+    "revision": "2e24c1eaef6dd533b17fa70890f47dc0a7b68c5a",
+    "sha256": "542af33d7853076af584c57cb0dc8cc8d39cbcf4796ba19cb83760e359211dcd"
+  },
+  "source_digest": "542af33d7853076af584c57cb0dc8cc8d39cbcf4796ba19cb83760e359211dcd",
+  "sources": {
+    "README.md": {
+      "sha256": "542af33d7853076af584c57cb0dc8cc8d39cbcf4796ba19cb83760e359211dcd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Fintype.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Logic.Equiv.Fin.Rotate\n\nopen scoped BigOperators\n\n/-- The ordered sites satisfy Eq. (6), with `finRotate` advancing one site cyclically. -/\ndef encisoChainSites {N : ℕ} (ξ : Fin N → ℝ) : Prop :=\n  StrictMono ξ ∧\n    ∀ i, ξ i = 1 / (ξ i - ξ ((finRotate N).symm i)) +\n      1 / (ξ i - ξ (finRotate N i))\n\n/-- Eq. (5) in the basis of spin configurations, acting on real amplitudes. -/\nnoncomputable def encisoChainAction {N n : ℕ} (ξ : Fin N → ℝ)\n    (ψ : (Fin N → Fin n) → ℝ) (s : Fin N → Fin n) : ℝ :=\n  ∑ i : Fin N,\n    let j := finRotate N i\n    (ψ s - ψ (s ∘ Equiv.swap i j)) / (ξ i - ξ j) ^ 2\n\n/-- A real energy admits a nonzero eigenstate of the chain Hamiltonian. -/\ndef encisoChainEnergy {N : ℕ} (n : ℕ) (ξ : Fin N → ℝ) (E : ℝ) : Prop :=\n  ∃ ψ : (Fin N → Fin n) → ℝ, ψ ≠ 0 ∧ ∀ s, encisoChainAction ξ ψ s = E * ψ s\n\n/-- The integer-energy assertion of Conjecture 2 in arXiv:0704.3046v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N n : ℕ), 5 ≤ N → 2 ≤ n →\n    ∀ ξ : Fin N → ℝ, encisoChainSites ξ →\n      ∀ z : ℤ, encisoChainEnergy n ξ (z : ℝ) ↔\n        z = 0 ∨ z = 1 ∨ z = 2 ∨ (3 ≤ n ∧ z = 3)\n",
+    "state": "preparing",
+    "target_digest": "2b8ed799625e01fcd87beae2c4eda86af826e47aed6b64a0639f411725ad0c5a"
+  },
+  "target_id": "proposition"
+}
