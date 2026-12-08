@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Footnote 1 on p. 5 sets aside N=3,4. At N=2 the p. 12 sites ±1 give H=(I−S)/2, with energies 0 and 1 for n≥2. At n=1 all exchanges act identically and only the zero energy remains.",
+      "clause": "chain-length-and-spin",
+      "conclusion": "Test the integer spectrum uniformly over the chain lengths and local dimensions in scope.",
+      "definitions": "N counts sites, n is the local dimension and M=(n−1)/2 by p. 14.",
+      "dependencies": "Natural-number order and the source's relation between M and n.",
+      "hypotheses": "The lower length bound N≥5 retains the generic periodic chain, and n≥2 restricts the local spin to the nontrivial representations of dimension 2M+1.",
+      "nonvacuity": "N=5 and n=2 are allowed, and §2 gives an ordered site solution.",
+      "quantifiers": "Every natural chain length N and local dimension n in the stated ranges.",
+      "scope_and_credit": "The general nontrivial chain range is explicit in this registration of the integer-spectrum clause of Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predecessor of index zero is index N−1, and the successor of index N−1 is index zero.",
+      "clause": "ordered-cyclic-sites",
+      "conclusion": "The two signed reciprocals of Eq. (6) are imposed at every site.",
+      "definitions": "Fin N shifts the paper's indexing by one. finRotate and its inverse implement the cyclic successor and predecessor.",
+      "dependencies": "Eq. (6), its cyclic convention on p. 3, Eq. (10) and the fixed Mathlib finRotate.",
+      "hypotheses": "StrictMono gives the chamber C of Eq. (10) and ensures nonzero denominators at all cyclic neighbors for N≥5.",
+      "nonvacuity": "Section 2, pp. 5–6 proves existence and uniqueness of the critical point of λ on C. Universal quantification over ordered solutions therefore picks out the canonical sites.",
+      "quantifiers": "For every ordered site solution and every site index, including both endpoints.",
+      "scope_and_credit": "The site equations and the ordered chamber come from Enciso, Finkel, González-López and Rodríguez.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last summand is the exchange of sites N and 1. Each cyclic bond appears once for N≥5.",
+      "clause": "hamiltonian",
+      "conclusion": "The action is exactly Eq. (5) with the factor 1/(ξ_i−ξ_{i+1})² and the identity minus the exchange.",
+      "definitions": "A configuration is a function Fin N → Fin n. The component of a swapped tensor is ψ evaluated on the swapped configuration because the permutation is its own inverse.",
+      "dependencies": "Eq. (5) on p. 3 and the spin tensor basis on p. 14.",
+      "hypotheses": "The coordinates are strictly increasing and cyclic differences are nonzero.",
+      "nonvacuity": "For n≥2 configurations exist, and the all-ones amplitude is a nonzero zero-energy eigenvector.",
+      "quantifiers": "The action is specified on every spin configuration, summing over all N indexed bonds.",
+      "scope_and_credit": "This is the original position-dependent nearest-neighbor Hamiltonian.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cast includes negative integers and zero.",
+      "clause": "integer-eigenvalue",
+      "conclusion": "The real-amplitude predicate is equivalent to the complex spin-space eigenvalue predicate for all tested energies.",
+      "definitions": "The matrix of H in the spin basis has real entries. An integer eigenvalue of its complexification has a nonzero real or imaginary component of an eigenvector at that same eigenvalue. A real eigenvector embeds in the complex space.",
+      "dependencies": "Real exchange coefficients of Eq. (5), the real symmetric matrix description on p. 21 and the tensor basis on p. 14.",
+      "hypotheses": "E is the real cast of an integer in the target. The vector is required to be nonzero.",
+      "nonvacuity": "The zero vector cannot witness any eigenvalue. Nonzero constant amplitudes witness E=0.",
+      "quantifiers": "For each integer z, membership requires a single nonzero amplitude vector satisfying the eigen-equation in every basis component.",
+      "scope_and_credit": "The encoding preserves the eigenvalue notion used in Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the last disjunct fails. At n=3 it first permits z=3. Negative integers are included in the exclusion.",
+      "clause": "integer-spectrum",
+      "conclusion": "Every listed energy occurs and every other integer is excluded. In particular E=3 is excluded at n=2.",
+      "definitions": "Biconditional membership describes exact equality of sets. The condition M≥1 translates to n≥3.",
+      "dependencies": "Conjecture 2 p. 24, Eq. (42), the spin condition in Eqs. (48)–(51) and the numerical evidence p. 25.",
+      "hypotheses": "The Hamiltonian and its sites are as in Eqs. (5)–(6). The smallest spin in scope is M=1/2.",
+      "nonvacuity": "The ordered solutions exist and Eq. (42) constructs the specified levels in their applicable spin ranges.",
+      "quantifiers": "All integers and all eligible lengths, local dimensions and site solutions.",
+      "scope_and_credit": "The four authors' Eq. (42) gives the listed energy families. Their p. 25 investigation leaves the general exclusion of further integer energies open. The separate ordering clause concerns the positions of these energies among all distinct levels.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "356ed21ab59c8219be0492459a146a4ac206dc452559578eb30ce3cb50ed50d7",
+  "repository": "lean4human/L4H-20261208-224311-07D5-EncisoNearestNeighborIntegerEnergies",
+  "reviewer_operation": "site-review-oUSgVDhi672AhpVkRLRgBzT71EtITiAtygi-Tj3tH_Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen publication expressly identifies the integer-energy set at §3.1, Conjecture 2. The clause comparisons cover the chain and spin ranges, every cyclic site and bond, the spin basis and normalization, the nonzero eigenvector condition and each direction of exact integer membership. Eq. (42) proves occurrence in the stated regimes. The finite diagonalizations on p. 25 support the remaining exclusion and the authors explicitly leave its general proof open.",
+  "source_digest": "542af33d7853076af584c57cb0dc8cc8d39cbcf4796ba19cb83760e359211dcd",
+  "target_id": "proposition"
+}
