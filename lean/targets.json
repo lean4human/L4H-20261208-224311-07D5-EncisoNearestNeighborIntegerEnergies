@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-224311-07D5-EncisoNearestNeighborIntegerEnergies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 5$ be the number of sites and $n\\ge 2$ the number of spin states at each site, with spin parameter $M=(n-1)/2$. Let $\\xi_1<\\cdots<\\xi_N$ be the ordered solution of the site equations\n$$\n\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}}\n\\qquad(1\\le i\\le N),\n$$\nwhere indices are cyclic, so $\\xi_0=\\xi_N$ and $\\xi_{N+1}=\\xi_1$.\n\nOn the spin space $(\\mathbb C^n)^{\\otimes N}$ let $S_{i,i+1}$ exchange the spin states at sites $i$ and $i+1$, including the exchange of sites $N$ and $1$. The chain Hamiltonian is\n$$\nH=\\sum_{i=1}^N\\frac{I-S_{i,i+1}}{(\\xi_i-\\xi_{i+1})^2}.\n$$\nDetermine whether the integer eigenvalues of $H$ are exactly $\\{0,1,2\\}$ when $n=2$ and exactly $\\{0,1,2,3\\}$ when $n\\ge 3$, for every such $N$ and $n$.",
+          "title": "Integer energies of the nearest-neighbor spin chain (Enciso–Finkel–González-López–Rodríguez Conjecture 2)",
+          "value": "The conjecture would determine whether the levels computed exactly in Eq. (42) exhaust the integer part of the spectrum at every chain length and local spin dimension in scope."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 5$ 为格点数，$n\\ge 2$ 为每个格点的自旋态数，自旋参数为 $M=(n-1)/2$。设 $\\xi_1<\\cdots<\\xi_N$ 为格点方程的递增解\n$$\n\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}}\n\\qquad(1\\le i\\le N),\n$$\n其中下标按周期取值，即 $\\xi_0=\\xi_N$、$\\xi_{N+1}=\\xi_1$。\n\n在自旋空间 $(\\mathbb C^n)^{\\otimes N}$ 上，令 $S_{i,i+1}$ 交换格点 $i$ 与 $i+1$ 的自旋态，并约定末项交换格点 $N$ 与 $1$。链的哈密顿量为\n$$\nH=\\sum_{i=1}^N\\frac{I-S_{i,i+1}}{(\\xi_i-\\xi_{i+1})^2}.\n$$\n问对所有这样的 $N$ 与 $n$，$H$ 的整数本征值在 $n=2$ 时是否恰为 $\\{0,1,2\\}$，在 $n\\ge 3$ 时是否恰为 $\\{0,1,2,3\\}$？",
+          "title": "最近邻自旋链的整数能量（Enciso–Finkel–González-López–Rodríguez 猜想 2）",
+          "value": "猜想询问在所述范围内，式 (42) 精确构造的能级是否穷尽每一种链长和局部自旋维数下的整数谱。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Enciso",
+          "F. Finkel",
+          "A. González-López",
+          "M. A. Rodríguez"
+        ],
+        "locator": "arXiv:0704.3046v1, §3.1, Conjecture 2 after Table 4, p. 24 (integer-energy set). Hamiltonian and sites in Eqs. (5)–(6), p. 3. Small-chain exceptions in footnote 1, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Enciso, Finkel, González-López, and Rodríguez construct the levels 0, 1, 2 and, for n ≥ 3, 3 in §3, Eq. (42). Their numerical diagonalizations support the proposed exhaustiveness in §3.1, p. 25. The general exclusion of additional integer energies is left open in this version.",
+        "revision": "2e24c1eaef6dd533b17fa70890f47dc0a7b68c5a",
+        "sha256": "542af33d7853076af584c57cb0dc8cc8d39cbcf4796ba19cb83760e359211dcd"
+      },
+      "state": "preparing",
+      "target_digest": "2b8ed799625e01fcd87beae2c4eda86af826e47aed6b64a0639f411725ad0c5a"
+    }
+  }
 }
